@@ -1,0 +1,17 @@
+services:
+  scraper:
+    build: .
+    volumes:
+      - ./output:/output
+  victory-road:
+    build: .
+    entrypoint: ["python", "scrape_victoryroad.py"]
+    command: ["--url", "https://circuit.victoryroad.pro/tournament/vr-dec26", "--limit", "50", "--output-dir", "/output"]
+    volumes:
+      - ./output:/output
+  group-teams:
+    build: .
+    entrypoint: ["python", "group_victoryroad_teams.py"]
+    command: ["--input", "/output/victoryroad_vr-dec26_top_50.csv", "--output-dir", "/output"]
+    volumes:
+      - ./output:/output
