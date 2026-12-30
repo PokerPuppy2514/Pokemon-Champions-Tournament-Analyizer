@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "PASRS Replay Router",
+  "version": "0.1.0",
+  "description": "Send a saved Showdown replay URL to your local PASRS replay router.",
+  "permissions": ["activeTab"],
+  "host_permissions": ["http://127.0.0.1:8765/*", "https://replay.pokemonshowdown.com/*"],
+  "action": {
+    "default_title": "Route replay to PASRS",
+    "default_popup": "popup.html"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "host": "127.0.0.1",
+  "port": 8765,
+  "api_token": "replace-with-a-long-random-token",
+  "database": "router.sqlite3",
+  "service_account_file": "service-account.json",
+  "player_username": "Your Showdown username",
+  "teams": [
+    {
+      "id": "team-a",
+      "name": "My first team",
+      "spreadsheet_id": "",
+      "range": "Replay Entries!A:A",
+      "columns": ["replay_url"]
+    }
+  ]
+}
