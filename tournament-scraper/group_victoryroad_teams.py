@@ -29,9 +29,8 @@ def parse_team(team_text: str) -> list[dict]:
 
 
 def is_mega_stone(item: str) -> bool:
-    # The event's new Mega stones end in "ite"; Garchompite Z and Lucarionite Z
-    # are alternate Mega Stone names and retain the same suffix before " Z".
-    return bool(re.search(r"ite(?:\s+Z)?$", item, re.IGNORECASE))
+    # Mega Stones may have a form suffix, such as Charizardite Y or Garchompite Z.
+    return bool(re.search(r"ite(?:\s+[XYZ])?$", item, re.IGNORECASE))
 
 
 def classify(team_text: str) -> tuple[list[str], list[str], list[str]]:
