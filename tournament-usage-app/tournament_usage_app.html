@@ -43,7 +43,7 @@
         <tbody id="rows"><tr><td colspan="6">Loading…</td></tr></tbody>
       </table>
     </div>
-    <p class="source">Usage is Victory Road’s share of event teams bringing each Pokémon. “Higher base Speed” compares Pokédex base stats only; actual in-battle Speed also depends on nature, training, items, abilities, and effects. Sources: <a href="https://circuit.victoryroad.pro/tournament/vr-dec26-2/metagame" target="_blank" rel="noreferrer">Victory Road metagame</a> and the <a href="https://play.pokemonshowdown.com/data/pokedex.json" target="_blank" rel="noreferrer">Pokémon Showdown Pokédex</a>.</p>
+    <p class="source">Rows marked “no Mega Stone” show the species’ team usage minus usage for its listed Mega Stones. Each Mega row uses Victory Road’s separate Mega Stone usage and that form’s Pokédex types and base Speed. Victory Road counts a Mega when its Pokémon holds that stone, not only when it Mega Evolves in a game. “Higher base Speed” compares Pokédex base stats; in-battle Speed also depends on training, nature, items, abilities, and effects. Sources: <a href="https://circuit.victoryroad.pro/tournament/vr-dec26-2/metagame" target="_blank" rel="noreferrer">Victory Road metagame</a>, <a href="https://circuit.victoryroad.pro/tournament/vr-dec26-2/megas" target="_blank" rel="noreferrer">Victory Road Megas</a>, and the <a href="https://play.pokemonshowdown.com/data/pokedex.json" target="_blank" rel="noreferrer">Pokémon Showdown Pokédex</a>.</p>
   </main>
   <script>
     const eventSelect=document.getElementById('event');
@@ -63,11 +63,11 @@
     function option(label,value){const el=document.createElement('option');el.value=value;el.textContent=label;return el}
     function loadFocusOptions(preferred){
       const previous=preferred||focusSelect.value;
-      focusSelect.replaceChildren(...usageData.pokemon.map(p=>option(`${p.name} · ${formatPct(p.usage)}`,p.name)));
-      if(usageData.pokemon.some(p=>p.name===previous))focusSelect.value=previous;
-      else focusSelect.value=usageData.pokemon[0]?.name||'';
+      focusSelect.replaceChildren(...usageData.pokemon.map(p=>option(`${p.name} · ${formatPct(p.usage)}`,p.id)));
+      if(usageData.pokemon.some(p=>p.id===previous))focusSelect.value=previous;
+      else focusSelect.value=usageData.pokemon[0]?.id||'';
     }
-    function focusedPokemon(){return usageData?.pokemon.find(p=>p.name===focusSelect.value)||null}
+    function focusedPokemon(){return usageData?.pokemon.find(p=>p.id===focusSelect.value)||null}
     function updateView(){
       if(!usageData)return;
       const focus=focusedPokemon();
@@ -82,10 +82,10 @@
       if(focus){
         focusCard.replaceChildren();
         const title=document.createElement('span');title.className='focus-title';title.textContent=focus.name;focusCard.appendChild(title);
-        const info=[`Usage ${formatPct(focus.usage)}`,`Types ${focus.types.join(' / ')||'unknown'}`,`Base Speed ${focus.base_speed??'unknown'}`];
+        const info=[`Team usage ${formatPct(focus.usage)}`,`Types ${focus.types.join(' / ')||'unknown'}`,`Base Speed ${focus.base_speed??'unknown'}`];
         for(const text of info){const span=document.createElement('span');span.className='focus-item';span.textContent=text;focusCard.appendChild(span)}
       }
-      countElement.textContent=`${filtered.length} of ${usageData.pokemon.length} Pokémon · sorted by team usage`;
+      countElement.textContent=`${filtered.length} of ${usageData.pokemon.length} forms · sorted by team usage`;
       rowsElement.replaceChildren();
       for(const [index,p] of filtered.entries()){
         const tr=document.createElement('tr');
